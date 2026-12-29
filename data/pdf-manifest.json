@@ -1,0 +1,302 @@
+{
+  "papers": [
+    {
+      "exam": "upsc-cse",
+      "year": 2026,
+      "paper": "Prelims: General Studies I",
+      "questions": 6,
+      "file": "/resources/papers/upsc-cse-2026-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "upsc-cse",
+      "year": 2025,
+      "paper": "Prelims: General Studies I",
+      "questions": 6,
+      "file": "/resources/papers/upsc-cse-2025-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "upsc-cse",
+      "year": 2024,
+      "paper": "Prelims: General Studies I",
+      "questions": 6,
+      "file": "/resources/papers/upsc-cse-2024-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "neet-ug",
+      "year": 2026,
+      "paper": "Physics, Chemistry and Biology",
+      "questions": 6,
+      "file": "/resources/papers/neet-ug-2026-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "neet-ug",
+      "year": 2025,
+      "paper": "Physics, Chemistry and Biology",
+      "questions": 6,
+      "file": "/resources/papers/neet-ug-2025-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "neet-ug",
+      "year": 2024,
+      "paper": "Physics, Chemistry and Biology",
+      "questions": 6,
+      "file": "/resources/papers/neet-ug-2024-sample.pdf",
+      "sizeKb": 88,
+      "pages": 2
+    },
+    {
+      "exam": "jee-main",
+      "year": 2026,
+      "paper": "Paper 1: B.E. / B.Tech.",
+      "questions": 6,
+      "file": "/resources/papers/jee-main-2026-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "jee-main",
+      "year": 2025,
+      "paper": "Paper 1: B.E. / B.Tech.",
+      "questions": 6,
+      "file": "/resources/papers/jee-main-2025-sample.pdf",
+      "sizeKb": 85,
+      "pages": 2
+    },
+    {
+      "exam": "jee-main",
+      "year": 2024,
+      "paper": "Paper 1: B.E. / B.Tech.",
+      "questions": 6,
+      "file": "/resources/papers/jee-main-2024-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "ssc-cgl",
+      "year": 2026,
+      "paper": "Tier I: Combined Paper",
+      "questions": 6,
+      "file": "/resources/papers/ssc-cgl-2026-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "ssc-cgl",
+      "year": 2025,
+      "paper": "Tier I: Combined Paper",
+      "questions": 6,
+      "file": "/resources/papers/ssc-cgl-2025-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "ssc-cgl",
+      "year": 2024,
+      "paper": "Tier I: Combined Paper",
+      "questions": 6,
+      "file": "/resources/papers/ssc-cgl-2024-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "ibps-po",
+      "year": 2026,
+      "paper": "Prelims: Combined Paper",
+      "questions": 6,
+      "file": "/resources/papers/ibps-po-2026-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "ibps-po",
+      "year": 2025,
+      "paper": "Prelims: Combined Paper",
+      "questions": 6,
+      "file": "/resources/papers/ibps-po-2025-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "ibps-po",
+      "year": 2024,
+      "paper": "Prelims: Combined Paper",
+      "questions": 6,
+      "file": "/resources/papers/ibps-po-2024-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "rrb-ntpc",
+      "year": 2026,
+      "paper": "CBT 1: Combined Paper",
+      "questions": 6,
+      "file": "/resources/papers/rrb-ntpc-2026-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "rrb-ntpc",
+      "year": 2025,
+      "paper": "CBT 1: Combined Paper",
+      "questions": 6,
+      "file": "/resources/papers/rrb-ntpc-2025-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "rrb-ntpc",
+      "year": 2024,
+      "paper": "CBT 1: Combined Paper",
+      "questions": 6,
+      "file": "/resources/papers/rrb-ntpc-2024-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "nda",
+      "year": 2026,
+      "paper": "Mathematics and General Ability",
+      "questions": 6,
+      "file": "/resources/papers/nda-2026-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "nda",
+      "year": 2025,
+      "paper": "Mathematics and General Ability",
+      "questions": 6,
+      "file": "/resources/papers/nda-2025-sample.pdf",
+      "sizeKb": 87,
+      "pages": 2
+    },
+    {
+      "exam": "nda",
+      "year": 2024,
+      "paper": "Mathematics and General Ability",
+      "questions": 6,
+      "file": "/resources/papers/nda-2024-sample.pdf",
+      "sizeKb": 85,
+      "pages": 2
+    },
+    {
+      "exam": "ctet",
+      "year": 2026,
+      "paper": "Paper I: Classes I to V",
+      "questions": 6,
+      "file": "/resources/papers/ctet-2026-sample.pdf",
+      "sizeKb": 86,
+      "pages": 2
+    },
+    {
+      "exam": "ctet",
+      "year": 2025,
+      "paper": "Paper I: Classes I to V",
+      "questions": 6,
+      "file": "/resources/papers/ctet-2025-sample.pdf",
+      "sizeKb": 86,
+      "pages": 2
+    },
+    {
+      "exam": "ctet",
+      "year": 2024,
+      "paper": "Paper I: Classes I to V",
+      "questions": 6,
+      "file": "/resources/papers/ctet-2024-sample.pdf",
+      "sizeKb": 85,
+      "pages": 2
+    }
+  ],
+  "booklets": [
+    {
+      "slug": "upsc-polity-quick-revision",
+      "exam": "upsc-cse",
+      "title": "Indian Polity: Quick Revision",
+      "subject": "Polity",
+      "summary": "Key Articles, amendments and constitutional bodies on two pages.",
+      "file": "/resources/booklets/upsc-polity-quick-revision.pdf",
+      "sizeKb": 86,
+      "pages": 2
+    },
+    {
+      "slug": "neet-human-physiology-notes",
+      "exam": "neet-ug",
+      "title": "Human Physiology: Fast Facts",
+      "subject": "Biology",
+      "summary": "Blood, heart, kidney and hormones in short revision points.",
+      "file": "/resources/booklets/neet-human-physiology-notes.pdf",
+      "sizeKb": 80,
+      "pages": 1
+    },
+    {
+      "slug": "jee-maths-formula-sheet",
+      "exam": "jee-main",
+      "title": "Mathematics Formula Sheet",
+      "subject": "Mathematics",
+      "summary": "Algebra, calculus and coordinate geometry formulas in one place.",
+      "file": "/resources/booklets/jee-maths-formula-sheet.pdf",
+      "sizeKb": 82,
+      "pages": 1
+    },
+    {
+      "slug": "ssc-quant-shortcuts",
+      "exam": "ssc-cgl",
+      "title": "Quantitative Aptitude Shortcuts",
+      "subject": "Quantitative Aptitude",
+      "summary": "Percentage, profit, time and work, speed: the methods used most often.",
+      "file": "/resources/booklets/ssc-quant-shortcuts.pdf",
+      "sizeKb": 80,
+      "pages": 1
+    },
+    {
+      "slug": "ibps-banking-awareness-basics",
+      "exam": "ibps-po",
+      "title": "Banking Awareness Basics",
+      "subject": "Banking Awareness",
+      "summary": "Full forms, policy rates and payment systems explained simply.",
+      "file": "/resources/booklets/ibps-banking-awareness-basics.pdf",
+      "sizeKb": 80,
+      "pages": 1
+    },
+    {
+      "slug": "rrb-general-science-one-liners",
+      "exam": "rrb-ntpc",
+      "title": "General Science One-Liners",
+      "subject": "General Science",
+      "summary": "Physics, chemistry and biology facts for last-minute revision.",
+      "file": "/resources/booklets/rrb-general-science-one-liners.pdf",
+      "sizeKb": 81,
+      "pages": 1
+    },
+    {
+      "slug": "nda-physics-essentials",
+      "exam": "nda",
+      "title": "Physics Essentials for the GAT",
+      "subject": "Physics",
+      "summary": "Motion, laws, energy and electricity for the General Ability Test.",
+      "file": "/resources/booklets/nda-physics-essentials.pdf",
+      "sizeKb": 81,
+      "pages": 1
+    },
+    {
+      "slug": "ctet-child-development-notes",
+      "exam": "ctet",
+      "title": "Child Development and Pedagogy Notes",
+      "subject": "Child Development",
+      "summary": "Piaget, Vygotsky, Kohlberg and classroom practice in brief.",
+      "file": "/resources/booklets/ctet-child-development-notes.pdf",
+      "sizeKb": 78,
+      "pages": 1
+    }
+  ]
+}

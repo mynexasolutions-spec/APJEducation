@@ -1,0 +1,15 @@
+/node_modules
+/.next/
+/out/
+/build
+/coverage
+.DS_Store
+*.pem
+*.env
+.env*
+.vercel
+.netlify
+npm-debug.log*
+*cookie*.txt
+*.tsbuildinfo
+next-env.d.ts
