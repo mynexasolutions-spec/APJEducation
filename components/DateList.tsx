@@ -1,7 +1,6 @@
 import Link from "next/link";
-import type { ExamEvent } from "@/data/events";
-import { examShort } from "@/data/exams";
 import { dateParts } from "@/lib/dates";
+import type { ExamEvent } from "@/lib/types";
 import SampleTag from "./SampleTag";
 
 export default function DateList({ items, wide = false }: { items: ExamEvent[]; wide?: boolean }) {
@@ -20,7 +19,7 @@ export default function DateList({ items, wide = false }: { items: ExamEvent[]; 
               <h3 className="text-lg font-bold leading-snug text-navy">{item.title}</h3>
               <p>{item.detail}</p>
               <p className="flex flex-wrap items-center gap-x-3">
-                {item.exam && <Link href={`/exams/${item.exam}`} className="textlink">{examShort(item.exam)}</Link>}
+                {item.exam && <Link href={`/exams/${item.exam.slug}`} className="textlink">{item.exam.short}</Link>}
                 {item.sample && <SampleTag />}
               </p>
             </div>

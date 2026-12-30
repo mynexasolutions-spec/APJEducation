@@ -7,7 +7,7 @@ export default function FileActions({ file, title }: { file: string; title: stri
       <a href={file} target="_blank" rel="noopener" className="btn-quiet px-3" aria-label={`View ${title} (opens in a new tab)`}>
         <Icon name="eye" /> View
       </a>
-      <a href={file} download className="btn-main px-3" aria-label={`Download ${title}`}>
+      <a href={file.startsWith("https://") ? `${file}?ik-attachment=true` : file} download className="btn-main px-3" aria-label={`Download ${title}`}>
         <Icon name="download" /> Download
       </a>
     </div>

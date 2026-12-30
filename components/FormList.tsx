@@ -1,7 +1,6 @@
 import Link from "next/link";
-import type { ApplicationForm } from "@/data/forms";
-import { examShort } from "@/data/exams";
 import { countdown, formStatus, longDate, type FormStatus } from "@/lib/dates";
+import type { ApplicationForm } from "@/lib/types";
 import Icon from "./Icon";
 
 const statusStyle: Record<FormStatus, { label: string; className: string }> = {
@@ -26,7 +25,7 @@ export default function FormList({ forms, today }: { forms: ApplicationForm[]; t
     <ul className="grid gap-4 lg:grid-cols-2">
       {rows.map(({ form, status }) => {
         const badge = <span className={`inline-block rounded-sm px-2 font-semibold ${statusStyle[status].className}`}>{statusStyle[status].label}</span>;
-        const about = <Link href={`/exams/${form.exam}`} className="textlink">About {examShort(form.exam)}</Link>;
+        const about = <Link href={`/exams/${form.exam.slug}`} className="textlink">About {form.exam.short}</Link>;
         const action = (
           <a href={form.applyUrl} target="_blank" rel="noopener noreferrer" className={status === "open" ? "btn-main" : "btn-quiet"}>
             {status === "open" ? "Apply on official site" : "Official site"} <Icon name="external" className="h-4 w-4" />
@@ -40,6 +39,7 @@ export default function FormList({ forms, today }: { forms: ApplicationForm[]; t
               <div>
                 <h3 className="text-xl font-bold leading-snug text-navy">{form.title}</h3>
                 <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">{badge}{about}</p>
+                {form.note && <p className="mt-1.5">{form.note}</p>}
               </div>
               {action}
             </li>
@@ -58,6 +58,7 @@ export default function FormList({ forms, today }: { forms: ApplicationForm[]; t
                   {status === "open" && <span className="font-semibold">Closes {countdown(form.closes, today).toLowerCase()}</span>}
                   {about}
                 </p>
+                {form.note && <p className="mt-1.5">{form.note}</p>}
               </div>
               {action}
             </div>

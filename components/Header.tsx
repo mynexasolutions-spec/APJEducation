@@ -4,11 +4,15 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { site } from "@/data/site";
-import { navItems } from "./nav-items";
+import { navIcon } from "./nav-items";
 import Icon from "./Icon";
 
-export default function Header() {
+interface Props {
+  site: { name: string; nameHi: string; tagline: string; taglineHi: string; logo: string; menuNote: string };
+  items: { label: string; href: string }[];
+}
+
+export default function Header({ site, items }: Props) {
   const pathname = usePathname();
   const menu = useRef<HTMLDialogElement>(null);
   const close = () => menu.current?.close();
@@ -27,7 +31,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-sky shadow-md">
       <div className="wrap flex items-center justify-between gap-3 py-2">
         <Link href="/" className="flex min-w-0 items-center gap-3">
-          <Image src="/logo-192.png" alt="" width={56} height={56} priority className="h-12 w-12 shrink-0 sm:h-14 sm:w-14" />
+          <Image src={site.logo} alt="" width={56} height={56} priority className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14" />
           <span className="min-w-0 font-display leading-tight text-navy-deep">
             <span className="block text-xl font-extrabold sm:text-2xl">{site.name}</span>
             <span lang="hi" className="block text-base font-semibold">{site.nameHi}</span>
@@ -50,7 +54,7 @@ export default function Header() {
 
       <nav aria-label="Main" className="hidden bg-navy lg:block">
         <ul className="wrap flex">
-          {navItems.map((item) => (
+          {items.map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
@@ -77,7 +81,7 @@ export default function Header() {
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between gap-3 border-b-4 border-gold bg-sky px-4 py-3 text-navy-deep">
             <span className="flex items-center gap-3">
-              <Image src="/logo-192.png" alt="" width={56} height={56} className="h-12 w-12 shrink-0" />
+              <Image src={site.logo} alt="" width={56} height={56} className="h-12 w-12 shrink-0" />
               <span className="font-display leading-tight">
                 <span className="block text-lg font-extrabold">{site.name}</span>
                 <span lang="hi" className="block text-base font-semibold">{site.nameHi}</span>
@@ -89,7 +93,7 @@ export default function Header() {
           </div>
           <nav aria-label="Main" className="flex-1 overflow-y-auto overscroll-contain p-3">
             <ul className="space-y-1">
-              {navItems.map((item) => {
+              {items.map((item) => {
                 const active = isActive(item.href);
                 return (
                   <li key={item.href}>
@@ -99,7 +103,7 @@ export default function Header() {
                       aria-current={active ? "page" : undefined}
                       className={`flex min-h-12 items-center gap-3.5 rounded-lg px-3.5 text-lg transition-colors ${active ? "bg-white/12 font-semibold text-[#f3cf74]" : "hover:bg-white/8"}`}
                     >
-                      <Icon name={item.icon} className={`h-6 w-6 ${active ? "" : "text-[#b9cde0]"}`} />
+                      <Icon name={navIcon(item.href)} className={`h-6 w-6 ${active ? "" : "text-[#b9cde0]"}`} />
                       {item.label}
                     </Link>
                   </li>
@@ -111,7 +115,7 @@ export default function Header() {
             <Link href="/faq" onClick={close} className="btn w-full border border-white/35 hover:border-[#f3cf74]">
               <Icon name="help" /> Questions and Answers
             </Link>
-            <p lang="hi" className="mt-3 text-center text-[#b9cde0]">सब कुछ निःशुल्क, लॉगिन की ज़रूरत नहीं</p>
+            <p lang="hi" className="mt-3 text-center text-[#b9cde0]">{site.menuNote}</p>
           </div>
         </div>
       </dialog>

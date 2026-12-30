@@ -2,23 +2,29 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { exams } from "@/data/exams";
-import { booklets, papers, paperYears } from "@/data/resources";
+import type { Booklet, Exam, Paper } from "@/lib/types";
 import { BookletRow, PaperRow } from "./ResourceRow";
 
-type Kind = "papers" | "booklets";
+interface Lists {
+  kind: "papers" | "booklets";
+  exams: Pick<Exam, "slug" | "short" | "name" | "nameHi" | "field">[];
+  papers?: Paper[];
+  booklets?: Booklet[];
+}
+const none: never[] = [];
 
 /** The full, unfiltered list. Shown while the page starts up, so nothing jumps when the filters become active. */
-export const AllResources = ({ kind }: { kind: Kind }) => <Browser kind={kind} start={{ exam: "", year: "", q: "" }} />;
+export const AllResources = (lists: Lists) => <Browser {...lists} start={{ exam: "", year: "", q: "" }} />;
 
 /** Filterable list of papers or booklets. Starts from ?exam=, ?year= and ?q= in the address. */
-export default function ResourceBrowser({ kind }: { kind: Kind }) {
+export default function ResourceBrowser(lists: Lists) {
   const params = useSearchParams();
   // The key resets the filters when a link or the home page search changes the address.
-  return <Browser key={params.toString()} kind={kind} start={{ exam: params.get("exam") ?? "", year: params.get("year") ?? "", q: params.get("q") ?? "" }} />;
+  return <Browser key={params.toString()} {...lists} start={{ exam: params.get("exam") ?? "", year: params.get("year") ?? "", q: params.get("q") ?? "" }} />;
 }
 
-function Browser({ kind, start }: { kind: Kind; start: { exam: string; year: string; q: string } }) {
+function Browser({ kind, exams, papers = none, booklets = none, start }: Lists & { start: { exam: string; year: string; q: string } }) {
+  const paperYears = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);
   const [exam, setExam] = useState(exams.some((e) => e.slug === start.exam) ? start.exam : "");
   const [year, setYear] = useState(paperYears.includes(Number(start.year)) ? start.year : "");
   const [query, setQuery] = useState(start.q.slice(0, 80));
@@ -42,8 +48,8 @@ function Browser({ kind, start }: { kind: Kind; start: { exam: string; year: str
     return words.every((w) => haystack.includes(w));
   };
 
-  const paperList = kind === "papers" ? papers.filter((p) => (!year || p.year === Number(year)) && matches(p.exam, `${p.year} ${p.paper}`)) : [];
-  const bookletList = kind === "booklets" ? booklets.filter((b) => matches(b.exam, `${b.title} ${b.subject} ${b.summary}`)) : [];
+  const paperList = papers.filter((p) => (!year || p.year === Number(year)) && matches(p.exam.slug, `${p.year} ${p.paper}`));
+  const bookletList = booklets.filter((b) => matches(b.exam.slug, `${b.title} ${b.subject} ${b.summary}`));
   const count = paperList.length + bookletList.length;
   const shownYears = paperYears.filter((y) => paperList.some((p) => p.year === y));
   const clear = () => update({ exam: "", year: "", q: "" });
@@ -84,7 +90,7 @@ function Browser({ kind, start }: { kind: Kind; start: { exam: string; year: str
         <section key={y} className="mt-3 pb-7">
           <h2 className="border-b-2 border-gold pb-1 text-3xl font-extrabold text-navy">{y}</h2>
           <ul className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {paperList.filter((p) => p.year === y).map((p) => <PaperRow key={p.file} paper={p} />)}
+            {paperList.filter((p) => p.year === y).map((p) => <PaperRow key={p.id} paper={p} />)}
           </ul>
         </section>
       ))}
@@ -92,7 +98,7 @@ function Browser({ kind, start }: { kind: Kind; start: { exam: string; year: str
         <section aria-label="Booklets">
           <h2 className="sr-only">Booklets</h2>
           <ul className="mt-3 grid gap-4 md:grid-cols-2">
-            {bookletList.map((b) => <BookletRow key={b.slug} booklet={b} />)}
+            {bookletList.map((b) => <BookletRow key={b.id} booklet={b} />)}
           </ul>
         </section>
       )}

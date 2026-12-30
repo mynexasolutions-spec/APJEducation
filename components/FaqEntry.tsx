@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { FaqItem } from "@/data/faq";
+import type { FaqItem } from "@/lib/types";
 
 /** One question that opens to show its answer in English and Hindi. */
 export default function FaqEntry({ item, open = false }: { item: FaqItem; open?: boolean }) {
@@ -16,7 +16,7 @@ export default function FaqEntry({ item, open = false }: { item: FaqItem; open?:
       </summary>
       <div className="max-w-3xl space-y-2 px-4 pb-5 sm:pl-[4.25rem] sm:pr-6">
         <p className="text-lg">{item.a}</p>
-        <p lang="hi" className="text-muted">{item.aHi}</p>
+        {item.aHi && <p lang="hi" className="text-muted">{item.aHi}</p>}
         {item.link && <p><Link href={item.link.href} className="textlink">{item.link.label}</Link></p>}
       </div>
     </details>

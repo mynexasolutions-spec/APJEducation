@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Exam } from "@/data/exams";
+import type { Exam } from "@/lib/types";
 
 /** The photo is shown whole, in its own 3:2 shape, with the name below it. */
 export default function ExamCard({ exam }: { exam: Exam }) {

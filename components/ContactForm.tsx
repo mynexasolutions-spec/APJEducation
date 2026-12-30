@@ -1,22 +1,29 @@
 "use client";
 
-import { useState } from "react";
-import { exams } from "@/data/exams";
+import { useRef, useState, useTransition } from "react";
+import { sendMessage, type ContactResult } from "@/app/(site)/contact/actions";
 import Icon from "./Icon";
 
-const topics = ["Missing paper", "Wrong link", "Suggestion", "Something else"];
 const MESSAGE_MAX = 1000;
 
-/**
- * Preview form: it checks the fields but does not send anything yet.
- * When the backend is ready, post to an API route that validates the input again and limits repeat requests.
- */
-export default function ContactForm() {
-  const [checked, setChecked] = useState(false);
+export default function ContactForm({ topics, exams, thanks }: { topics: string[]; exams: { slug: string; short: string }[]; thanks: string }) {
+  const form = useRef<HTMLFormElement>(null);
+  const [result, setResult] = useState<ContactResult | null>(null);
   const [length, setLength] = useState(0);
+  const [sending, startSending] = useTransition();
+
+  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    startSending(async () => {
+      const answer = await sendMessage(data).catch(() => ({ ok: false, message: "Your message could not be sent. Check your internet connection and try again." }));
+      setResult(answer.ok ? { ok: true, message: answer.message || thanks } : answer);
+      if (answer.ok) { form.current?.reset(); setLength(0); }
+    });
+  };
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); setChecked(true); }} onChange={() => setChecked(false)} className="mt-6 space-y-5">
+    <form ref={form} onSubmit={submit} onChange={() => setResult(null)} className="mt-6 space-y-5">
       <fieldset>
         <legend className="mb-2 font-semibold">What is it about?</legend>
         {/* Works like an answer sheet: the chosen bubble gets filled in. */}
@@ -51,11 +58,15 @@ export default function ContactForm() {
         <textarea id="message" name="message" required maxLength={MESSAGE_MAX} rows={5} onChange={(e) => setLength(e.target.value.length)} placeholder="For example: please add the NEET 2023 paper" className="field mt-1 resize-y font-normal" />
       </div>
 
+      {/* Hidden from people. Automatic form fillers write here, and their messages are dropped. */}
+      <div aria-hidden="true" className="absolute -left-[9999px]"><label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
+
       <div>
-        <button type="submit" className="btn-main min-h-12 w-full px-8 sm:w-auto"><Icon name="mail" /> Send message</button>
-        <p className="mt-3 text-muted">This is a preview. Messages are not sent yet.</p>
+        <button type="submit" disabled={sending} className="btn-main min-h-12 w-full px-8 disabled:opacity-70 sm:w-auto"><Icon name="mail" /> {sending ? "Sending…" : "Send message"}</button>
         <p role="status">
-          {checked && <span className="enter mt-3 block rounded-lg border border-gold bg-[#fdf6e3] px-4 py-3 font-semibold text-[#5a4104]">The form is filled in correctly, but nothing was sent. Sending will start once the website goes live.</span>}
+          {result && (
+            <span className={`enter mt-3 block rounded-lg border px-4 py-3 font-semibold ${result.ok ? "border-[#1c6b43]/40 bg-[#eaf5ee] text-[#14512f]" : "border-brick/40 bg-[#fdf3ee] text-brick-deep"}`}>{result.message}</span>
+          )}
         </p>
       </div>
     </form>

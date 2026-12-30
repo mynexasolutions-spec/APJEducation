@@ -1,4 +1,4 @@
-// Builds the sample PDFs in public/resources and the list in data/pdf-manifest.json.
+// Builds the sample PDFs in public/resources and the list in supabase/seed/pdf-manifest.json.
 // Run: npm run pdfs   (needs Google Chrome or Edge; set CHROME_PATH if it is not found)
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -129,4 +129,4 @@ try {
   rmSync(work, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
 }
 mkdirSync(path.join(root, "data"), { recursive: true });
-writeFileSync(path.join(root, "data", "pdf-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+writeFileSync(path.join(root, "supabase", "seed", "pdf-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");

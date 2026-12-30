@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/content";
 
 /** Name, colours and icon used when someone adds the site to a phone's home screen. */
-export default function manifest(): MetadataRoute.Manifest {
+export default async function manifest(): Promise<MetadataRoute.Manifest> {
+  const site = await getSite();
   return {
     name: site.name,
     short_name: site.name,

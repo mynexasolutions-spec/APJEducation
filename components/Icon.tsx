@@ -19,10 +19,30 @@ const paths = {
   clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3.5 2",
   home: "M3 11.500 12 4l9 7.500M5.500 9.500V20h13V9.500M10 20v-5.500h4V20",
   info: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.500M12 7.500v.1",
+  gear: "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200",
+  image: "M4 5h16v14H4zM4 16l5-5 4 4 2.500-2.500L20 17M15 8.500v.1",
+  plus: "M12 5v14M5 12h14",
+  edit: "M4 20l1-4L16 5l3 3L8 19zM13.500 7.500l3 3",
+  trash: "M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5",
+  check: "M5 12.500 10 17.500 19 7",
+  lock: "M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3",
+  logout: "M14 4H5v16h9M10 12h11M17.500 8.500 21 12l-3.500 3.500",
+  grid: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  grip: "M9 6v.1M15 6v.1M9 12v.1M15 12v.1M9 18v.1M15 18v.1",
+  copy: "M9 9h11v11H9zM5 15H4V4h11v1",
+  save: "M5 4h11l4 4v12H5zM8 4v5h7V4M8 20v-6h8v6",
+  alert: "M12 4l9.500 16h-19zM12 10v4.500M12 17v.1",
+  "eye-off": "M9.500 5.300A9 9 0 0 1 12 5c3.500 0 7 2 10 7a18 18 0 0 1-3 3.700M6.200 7A16 16 0 0 0 2 12c3 5 6.500 7 10 7a9 9 0 0 0 4.500-1.200M10 10a3 3 0 0 0 4 4M4 4l16 16",
+  spinner: "M12 3a9 9 0 1 0 9 9",
+  people: "M9 11.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM2.500 19.500c.5-3.600 3-5.500 6.500-5.500s6 1.900 6.500 5.500M16 5a3.300 3.300 0 0 1 0 6.200M18 14.500c2 .7 3.200 2.400 3.500 5",
+  briefcase: "M4 8h16v11H4zM9 8V5h6v3M4 13h16M12 12v2.500",
+  chat: "M12 4a8 8 0 0 0-6.900 12L4 20l4-1.100A8 8 0 1 0 12 4zM8.500 11h7M8.500 14h4.500",
+  chart: "M4 20h16M7 16v-5M12 16V6M17 16v-8",
   help: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.500 9.500a2.500 2.500 0 1 1 3.600 2.200c-.8.4-1.100.9-1.100 1.800M12 16.500v.1",
 } as const;
 
 export type IconName = keyof typeof paths;
+export const iconNames = Object.keys(paths) as IconName[];
 
 export default function Icon({ name, className = "h-5 w-5" }: { name: IconName; className?: string }) {
   return (

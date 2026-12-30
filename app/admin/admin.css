@@ -1,0 +1,102 @@
+/* The dashboard. Everything is under .admin, so nothing here can reach the public website.
+   One-off styles sit next to the markup as Tailwind classes, shared ones in components/admin/ui.ts. */
+/* The space kept free at the top must stay smaller than the top of <main>, or Next.js opens new pages scrolled down. */
+html:has(.admin) { scrollbar-gutter: stable; scroll-padding-top: 4.5rem; }
+@media (min-width: 64rem) { html:has(.admin) { scroll-padding-top: 1rem; } }
+html:has(.admin dialog[open]) { overflow: hidden; }
+
+.admin {
+  --glide: cubic-bezier(0.2, 0.7, 0.2, 1);
+  background: #f1f6fa;
+}
+.admin h1, .admin h2, .admin h3 { letter-spacing: -0.01em; line-height: 1.2; }
+.admin button:not(:disabled), .admin summary { cursor: pointer; }
+
+/* Soft gold and sky light behind the welcome card and the login */
+.admin-glow {
+  background:
+    radial-gradient(46rem 26rem at 88% -10%, rgb(243 207 116 / 0.55), transparent 66%),
+    radial-gradient(40rem 26rem at -8% 112%, rgb(150 196 230 / 0.6), transparent 66%),
+    #f8fbfd;
+}
+.admin .warm-text {
+  background: linear-gradient(100deg, #8a3112, #a83f1a 40%, #b0600f 100%);
+  background-clip: text;
+  color: transparent;
+}
+
+/* Boxes to type in */
+.admin .field {
+  min-height: 2.875rem;
+  padding: 0.6rem 0.9rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background-color: #fbfdfe;
+  font-weight: 400;
+  box-shadow: inset 0 0 0 1px #8ba0b7;
+  transition: box-shadow 0.2s, background-color 0.2s;
+}
+.admin .field:hover { box-shadow: inset 0 0 0 1px var(--color-navy); }
+.admin .field:focus-visible, .admin select.field:open {
+  outline: none;
+  background-color: #fff;
+  box-shadow: inset 0 0 0 2px var(--color-navy), 0 0 0 4px rgb(217 166 46 / 0.4);
+}
+.admin .field[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--color-brick); }
+.admin textarea.field { display: block; field-sizing: content; min-height: 5rem; max-height: 26rem; resize: vertical; line-height: 1.5; }
+.admin select.field { padding-right: 2.75rem; }
+.admin .has-icon { padding-left: 2.9rem; }
+
+/* The small number that moves an item in a list */
+.admin select.place {
+  width: 3.6rem; min-height: 2.25rem; flex: none; padding: 0 1.5rem 0 0.7rem; border-radius: 0.6rem;
+  background-color: #fbeecb; background-position: right 0.35rem center; background-size: 1rem;
+  color: #5a4104; font-weight: 700; box-shadow: inset 0 0 0 1px #e6cd8b;
+}
+.admin select.place:disabled { cursor: default; opacity: 1; background-image: none; padding-right: 0.7rem; }
+.admin select.place::picker(select) { min-width: 6rem; }
+
+/* Windows. The plain ones open in the middle, .side slides in from the right. */
+.admin dialog { margin: auto; max-width: none; max-height: none; color: var(--color-ink); }
+.admin dialog.side { margin: 0 0 0 auto; height: 100dvh; }
+.admin dialog::backdrop { background: rgb(12 32 56 / 0.6); backdrop-filter: blur(4px); }
+
+/* The phone menu slides in from the left. */
+.admin .drawer { margin: 0 auto 0 0; transform: translateX(-100%); }
+.admin .drawer[open] { transform: none; }
+@starting-style { .admin .drawer[open] { transform: translateX(-100%); } }
+
+.admin nav::-webkit-scrollbar { width: 9px; }
+.admin nav::-webkit-scrollbar-track, .admin dialog ::-webkit-scrollbar-track { background: transparent; }
+.admin nav::-webkit-scrollbar-thumb { border: 2px solid #fff; background: #b9cadb; }
+
+/* A thin bar at the top while the next page is on its way */
+.admin::before {
+  content: ""; position: fixed; inset: 0 0 auto; z-index: 60; height: 3px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, var(--color-brick), var(--color-gold)); transform-origin: 0 50%;
+}
+html[data-loading] .admin::before { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-loading] .admin::before { animation: admin-load 8s cubic-bezier(0.05, 0.8, 0.1, 1) both; }
+  @keyframes admin-load { from { transform: scaleX(0); opacity: 0; } 2% { opacity: 1; } to { transform: scaleX(0.95); } }
+
+  .admin .appear { animation: admin-rise 0.45s var(--glide) backwards; animation-delay: calc(var(--i, 0) * 40ms); }
+  @keyframes admin-rise { from { opacity: 0; transform: translateY(14px); } }
+  .admin .stage { animation: admin-float 7s ease-in-out infinite; }
+  @keyframes admin-float { 50% { transform: translateY(-9px); } }
+  .admin .spin { animation: admin-spin 0.8s linear infinite; }
+  @keyframes admin-spin { to { rotate: 360deg; } }
+
+  .admin .lift { transition: transform 0.3s var(--glide), box-shadow 0.3s var(--glide); }
+  .admin .lift:hover { transform: translateY(-4px); }
+
+  .admin dialog[open]:not(.drawer) { animation: admin-pop 0.28s var(--glide); }
+  .admin dialog.side[open] { animation: admin-side 0.4s var(--glide); }
+  .admin dialog[open]:not(.drawer)::backdrop { animation: admin-fade 0.25s ease; }
+  @keyframes admin-pop { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+  @keyframes admin-side { from { transform: translateX(100%); } }
+  @keyframes admin-fade { from { opacity: 0; } }
+}
+.admin .lift { box-shadow: 0 22px 44px -38px rgb(15 41 71 / 0.7), inset 0 0 0 1px var(--color-line); }
+.admin .lift:hover { box-shadow: 0 28px 44px -30px rgb(15 41 71 / 0.6), inset 0 0 0 1px var(--color-gold); }

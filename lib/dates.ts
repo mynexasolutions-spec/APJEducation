@@ -23,7 +23,7 @@ export function countdown(date: string, today: string) {
 
 export type FormStatus = "open" | "soon" | "closed" | "unannounced";
 
-export function formStatus(form: { opens?: string; closes?: string }, today: string): FormStatus {
+export function formStatus(form: { opens: string | null; closes: string | null }, today: string): FormStatus {
   if (!form.opens || !form.closes) return "unannounced";
   if (today < form.opens) return "soon";
   return today > form.closes ? "closed" : "open";
