@@ -43,6 +43,11 @@ export const contentDefaults = {
       { label: "Contact Us", href: "/contact" },
     ],
   },
+  announcements: {
+    show: true,
+    vacancies: true,
+    items: [] as { text: string; href: string; until: string | null }[],
+  },
   home: {
     heading: "Prepare for India's biggest exams,",
     headingHighlight: "free of cost",

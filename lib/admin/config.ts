@@ -264,6 +264,11 @@ export const pages: PageConfig[] = [
     { ...hi("menuNote", "Line at the bottom of the phone menu", 120), group: "Menu and footer" },
     area("footerText", "Text in the footer", 300), t("footerNoticeTitle", "Notice in the footer, first words", 80), area("footerNotice", "Notice in the footer", 500),
   ] },
+  { key: "announcements", title: "Announcement bar", icon: "megaphone", text: "Messages in the gold bar above every page", view: "/", fields: [
+    { name: "show", label: "Show the bar", type: "toggle", help: "Without any message the bar stays hidden." },
+    { name: "vacancies", label: "Announce open vacancies", type: "toggle", help: "Adds each open vacancy with its last date. It goes away by itself after that day." },
+    { name: "items", label: "Your messages", type: "list", item: "message", max: 6, initial: [], fields: [t("text", "Message", 160, { required: true }), { name: "href", label: "Opens", type: "link", help: "Optional. For example /notices" }, { name: "until", label: "Show until", type: "date", help: "Optional. The message goes away after this day." }] },
+  ] },
   { key: "menu", title: "Menu", icon: "menu", text: "Links at the top of every page, and their order", view: "/", fields: [
     { name: "items", label: "Links", type: "list", item: "link", max: 10, required: true, fields: [t("label", "Name", 24), { name: "href", label: "Opens", type: "link", required: true }] },
   ] },

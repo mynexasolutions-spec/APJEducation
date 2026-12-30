@@ -10,7 +10,7 @@ import Icon from "@/components/Icon";
 import NoticeList from "@/components/NoticeList";
 import SampleTag from "@/components/SampleTag";
 import SectionHeading from "@/components/SectionHeading";
-import VacancyStrip from "@/components/VacancyStrip";
+import VacancyFeature from "@/components/VacancyFeature";
 import { getBooklets, getContent, getEvents, getExams, getFaq, getNotices, getPapers } from "@/lib/content";
 import { countdown, longDate, todayIST } from "@/lib/dates";
 
@@ -71,7 +71,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <VacancyStrip />
+      <VacancyFeature />
 
       <section aria-label="Resources" className="border-b border-line bg-white">
         <ul className="wrap grid grid-cols-1 divide-y divide-line sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-y-0">

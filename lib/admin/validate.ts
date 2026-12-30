@@ -39,7 +39,9 @@ function rule(f: Field): z.ZodType {
     }
   }
 }
-const shape = (fields: Field[]) => z.object(Object.fromEntries(fields.map((f) => [f.name, rule(f)])));
+/** Empty dates and texts are stored as null, and come back that way when the form is saved again. */
+const orEmpty = (f: Field) => (["toggle", "number", "strings", "list"].includes(f.type) ? rule(f) : z.preprocess((v) => v ?? "", rule(f)));
+const shape = (fields: Field[]) => z.object(Object.fromEntries(fields.map((f) => [f.name, orEmpty(f)])));
 
 export type Errors = Record<string, string>;
 

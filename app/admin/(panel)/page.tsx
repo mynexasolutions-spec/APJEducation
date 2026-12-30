@@ -13,7 +13,7 @@ import { readAll } from "@/lib/supabase/read-all";
 const quick: { href: string; icon: IconName; title: string; text: string }[] = [
   { href: "/admin/papers/new", icon: "paper", title: "Add a question paper", text: "Upload the PDF and pick the exam" },
   { href: "/admin/notices/new", icon: "bell", title: "Add a notice", text: "It comes first on the website" },
-  { href: "/admin/pages/site?s=contact-details", icon: "phone", title: "Phone, email, address", text: "Changes everywhere at once" },
+  { href: "/admin/pages/announcements", icon: "megaphone", title: "Announcement bar", text: "Messages above every page" },
   { href: "/admin/pages/home?s=main-photo", icon: "image", title: "Home page photo", text: "The big photo at the top" },
 ];
 const at = (i: number) => ({ "--i": i }) as CSSProperties;

@@ -15,5 +15,6 @@ export const env = {
   get imagekitPrivateKey() { return need("IMAGEKIT_PRIVATE_KEY", process.env.IMAGEKIT_PRIVATE_KEY); },
 };
 
-/** The public address of the website, used in the sitemap and in shared links. */
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+/** The public address of the website, used in the sitemap and in shared links. Vercel names its own address when none is set. */
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (vercelHost ? `https://${vercelHost}` : "http://localhost:3000")).replace(/\/+$/, "");
